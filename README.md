@@ -1,4 +1,3 @@
-# Accessibility Audit
 
 > **Internal use only.** This repository exists solely to host a Payload CMS instance for accessibility audit and user flow testing. It is not intended for public consumption, production use, or external contribution.
 
