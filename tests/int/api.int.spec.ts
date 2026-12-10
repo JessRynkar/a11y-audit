@@ -15,6 +15,11 @@ describe('API', () => {
     const payloadConfig = await config
     payload = await getPayload({ config: payloadConfig })
     const result = await payload.login({ collection: 'users', data: testUser })
+
+    if (!result.user) {
+      throw new Error('Expected the test user to authenticate successfully')
+    }
+
     user = result.user
   })
 
