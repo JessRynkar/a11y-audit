@@ -18,20 +18,20 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
   },
   "dependencies": {
-    "@payloadcms/db-mongodb": "4.0.0-canary.23",
-    "@payloadcms/live-preview-react": "4.0.0-canary.23",
-    "@payloadcms/next": "4.0.0-canary.23",
-    "@payloadcms/richtext-lexical": "4.0.0-canary.23",
-    "@payloadcms/storage-vercel-blob": "4.0.0-canary.23",
-    "@payloadcms/ui": "4.0.0-canary.23",
+    "@payloadcms/db-mongodb": "4.0.0-internal.46f854d",
+    "@payloadcms/live-preview-react": "4.0.0-internal.46f854d",
+    "@payloadcms/next": "4.0.0-internal.46f854d",
+    "@payloadcms/richtext-lexical": "4.0.0-internal.46f854d",
+    "@payloadcms/storage-vercel-blob": "4.0.0-internal.46f854d",
+    "@payloadcms/transformer-sharp": "4.0.0-internal.46f854d",
+    "@payloadcms/ui": "4.0.0-internal.46f854d",
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
     "graphql": "^16.8.1",
-    "next": "16.2.7",
-    "payload": "4.0.0-canary.23",
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "sharp": "0.34.2"
+    "next": "16.5.0",
+    "payload": "4.0.0-internal.46f854d",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
@@ -41,7 +41,7 @@
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "4.5.2",
     "eslint": "^9.16.0",
-    "eslint-config-next": "16.2.6",
+    "eslint-config-next": "16.5.0",
     "jsdom": "28.0.0",
     "prettier": "^3.4.2",
     "tsx": "4.22.4",
@@ -50,7 +50,7 @@
     "vitest": "4.0.18"
   },
   "engines": {
-    "node": "^18.20.2 || >=20.9.0",
+    "node": ">=24.22.3 <25",
     "pnpm": "^9 || ^10 || ^11"
   },
   "pnpm": {

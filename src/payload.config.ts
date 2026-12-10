@@ -1,10 +1,10 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
+import { sharpTransformer } from '@payloadcms/transformer-sharp'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
-import sharp from 'sharp'
 
 import { VersionedArticles } from './collections/Articles'
 import { FieldShowcase } from './collections/FieldShowcase'
@@ -48,7 +48,9 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
   }),
-  sharp,
+  upload: {
+    transformers: [sharpTransformer()],
+  },
   plugins: [],
   storage: [
     vercelBlobStorage({
@@ -59,9 +61,15 @@ export default buildConfig({
     }),
   ],
   onInit: async (payload) => {
-    const existingUsers = await payload.find({ collection: 'users', limit: 1 })
+    // This server-owned initial seed runs before an authenticated user exists.
+    const existingUsers = await payload.find({
+      collection: 'users',
+      limit: 1,
+      overrideAccess: true,
+    })
     if (existingUsers.totalDocs === 0) {
       await payload.create({
+        overrideAccess: true,
         collection: 'users',
         data: {
           email: 'dev@payloadcms.com',
@@ -70,7 +78,11 @@ export default buildConfig({
       })
     }
 
-    const existingPages = await payload.find({ collection: 'pages', limit: 1 })
+    const existingPages = await payload.find({
+      collection: 'pages',
+      limit: 1,
+      overrideAccess: true,
+    })
     if (existingPages.totalDocs === 0) {
       const loremParagraph = (text: string) =>
         ({
@@ -104,6 +116,7 @@ export default buildConfig({
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
         }) as any
       await payload.create({
+        overrideAccess: true,
         collection: 'pages',
         data: {
           title: 'Home',
@@ -113,6 +126,7 @@ export default buildConfig({
         },
       })
       await payload.create({
+        overrideAccess: true,
         collection: 'pages',
         data: {
           title: 'About',
@@ -122,6 +136,7 @@ export default buildConfig({
         },
       })
       await payload.create({
+        overrideAccess: true,
         collection: 'pages',
         data: {
           title: 'Contact',
@@ -132,27 +147,36 @@ export default buildConfig({
       })
     }
 
-    const existingFolders = await payload.find({ collection: 'folders', limit: 1 })
+    const existingFolders = await payload.find({
+      collection: 'folders',
+      limit: 1,
+      overrideAccess: true,
+    })
     if (existingFolders.totalDocs === 0) {
       const marketing = await payload.create({
+        overrideAccess: true,
         collection: 'folders',
         data: { name: 'Marketing' },
       })
       const engineering = await payload.create({
+        overrideAccess: true,
         collection: 'folders',
         data: { name: 'Engineering' },
       })
       // Sub-folders nested under Marketing
       await payload.create({
+        overrideAccess: true,
         collection: 'folders',
         data: { name: 'Campaigns', _h_folders: marketing.id },
       })
       await payload.create({
+        overrideAccess: true,
         collection: 'folders',
         data: { name: 'Brand Assets', _h_folders: marketing.id },
       })
       // Sub-folder nested under Engineering
       await payload.create({
+        overrideAccess: true,
         collection: 'folders',
         data: { name: 'Docs', _h_folders: engineering.id },
       })
